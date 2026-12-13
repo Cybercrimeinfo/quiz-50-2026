@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- v1.0.0 | 13 dec 2026 -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybercrimeinfo Quiz - Week 50-2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap');
+:root{--bg:#0a0e17;--surface:#111827;--hover:#1a2234;--border:#1e293b;--accent:#f59e0b;--good:#10b981;--bad:#ef4444;--text:#e2e8f0;--dim:#94a3b8;--muted:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:Outfit,sans-serif;line-height:1.6;min-height:100vh}.container{margin:auto;max-width:800px;padding:2rem 1.5rem}header{text-align:center;border-bottom:1px solid var(--border);margin-bottom:2rem;padding-bottom:2rem}.badge{display:inline-block;background:#f59e0b18;border:1px solid #f59e0b55;border-radius:99px;color:var(--accent);font:700 .75rem 'JetBrains Mono';letter-spacing:.05em;margin-bottom:1rem;padding:.35rem 1rem;text-transform:uppercase}h1{color:var(--accent);font-size:2rem}header p{color:var(--dim);margin-top:.45rem}.progress{background:var(--border);border-radius:3px;height:5px;margin-bottom:1.25rem;overflow:hidden}.progress span{background:var(--accent);display:block;height:100%;transition:width .3s;width:0}.score{text-align:center;color:var(--muted);font:.85rem 'JetBrains Mono';margin-bottom:1.5rem}.score b{color:var(--accent)}.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;padding:1.7rem}.card.good{border-color:var(--good)}.card.bad{border-color:var(--bad)}.number{color:var(--muted);font:.7rem 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}.question{font-size:1.08rem;font-weight:600;margin:.65rem 0 1.2rem}.options{display:grid;gap:.6rem}.option{width:100%;text-align:left;font:inherit;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;display:flex;gap:.8rem;padding:.8rem 1rem}.option:hover:not(.disabled){background:var(--hover);border-color:var(--accent)}.letter{flex-shrink:0;align-items:center;border:1px solid var(--border);border-radius:4px;color:var(--text);display:flex;font:700 .75rem 'JetBrains Mono';height:24px;justify-content:center;width:24px}.option:focus-visible,.restart:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}.option.disabled{cursor:default;opacity:.62}.option.correct,.option.wrong{opacity:1}.option.correct{background:#10b98116;border-color:var(--good)}.option.correct .letter{background:var(--good);color:var(--bg)}.option.wrong{background:#ef444416;border-color:var(--bad)}.option.wrong .letter{background:var(--bad);color:var(--bg)}.feedback{border-radius:8px;display:none;font-size:.9rem;margin-top:1rem;padding:.8rem 1rem}.feedback.show{display:block}.feedback.good{background:#10b98116;color:var(--good)}.feedback.bad{background:#ef444416;color:var(--bad)}.results{background:var(--surface);border:1px solid var(--accent);border-radius:12px;display:none;padding:2.5rem 2rem;text-align:center}.results.show{display:block}.final{color:var(--accent);font:700 3rem 'JetBrains Mono';margin:1rem}.restart{background:var(--accent);border:0;border-radius:8px;color:var(--bg);cursor:pointer;font:600 1rem Outfit;padding:.8rem 1.8rem;margin-top:1.25rem}footer{border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;margin-top:2rem;padding:2rem 0;text-align:center}footer a{color:var(--accent)}@media(max-width:600px){.container{padding:1rem}.card{padding:1.2rem}h1{font-size:1.55rem}}
+</style>
+</head>
+<body><main class="container">
+<header><div class="badge">Week 50 &bull; 2026</div><h1>Cybercrime Quiz</h1><p>Weekoverzicht van 5 december tot en met 11 december 2026</p><p>Valse berichten over een geboekte vakantie, een kerstpakket dat te mooi is om waar te zijn en AI agents die zich laten afleiden. Er gebeurde deze week genoeg. Wat is jou bijgebleven? Beantwoord twintig vragen en lees na elke keuze hoe het zit.</p></header>
+<div class="progress" role="progressbar" aria-label="Beantwoorde vragen" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="progress"></span></div><div class="score">Score: <b id="score">0</b> / <b id="answered">0</b></div><section id="quiz"></section>
+<section class="results" id="results"><h2>Quiz voltooid!</h2><div class="final" id="final"></div><p id="message"></p><button class="restart" onclick="restartQuiz()">Opnieuw spelen</button></section>
+</main><footer>Cybercrimeinfo Quiz WK50-2026 &bull; <a href="https://www.ccinfo.nl">ccinfo.nl</a> &bull; 13 december 2026</footer>
+<script>
+const questions=[
+  {
+    "q": "Na de inbraak op reserveringssysteem Tommy 2.0 krijgen gasten van vakantieparken valse berichten. Waarmee dreigen de criminelen als je niet via een link betaalt?",
+    "options": [
+      "Een boete van het vakantiepark",
+      "Annulering van je reservering",
+      "Blokkade van je bankrekening",
+      "Publicatie van je gegevens"
+    ],
+    "correct": 1,
+    "explanation": "De berichten komen per mail en WhatsApp, lijken van het park te komen en bevatten je naam en verblijfsdata. Er zijn gegevens buitgemaakt van ongeveer 90.000 reserveringen van 81.000 gasten bij 864 parken. Tommy Booking Support adviseert om niet op de link te klikken en bij twijfel contact op te nemen via de gegevens op de eigen website van het park."
+  },
+  {
+    "q": "Bij SEIN zijn persoonsgegevens van patiënten en bewoners ingezien en gekopieerd. Waarin is dit centrum gespecialiseerd?",
+    "options": [
+      "Dementie en ouderenzorg",
+      "Revalidatie en sportletsel",
+      "Hartziekten en longziekten",
+      "Epilepsie en slaapgeneeskunde"
+    ],
+    "correct": 3,
+    "explanation": "Gekopieerd zijn onder meer naam, adres, telefoonnummer, e-mailadres en burgerservicenummer. Voor zover nu bekend gaat het alleen om persoonsgegevens. Extern onderzoek moet nog uitwijzen of ook medische gegevens zijn buitgemaakt. SEIN adviseert om niet in te gaan op berichten die vragen om gevoelige gegevens of om op verdachte links te klikken."
+  },
+  {
+    "q": "Criminelen misbruikten in 2024 op grote schaal de online ticketverkoop van het Van Gogh Museum, vertelt het museum nu. Waarvoor?",
+    "options": [
+      "Gestolen creditcards testen",
+      "Zwart geld witwassen",
+      "Bezoekers bespioneren",
+      "Kunstwerken vervalsen"
+    ],
+    "correct": 0,
+    "explanation": "Criminelen voerden gestolen kaartgegevens in, zagen of de kaart werkte en braken de aankoop af. Het museum betaalde zo'n 10 cent per onafgeronde transactie, naar eigen schatting samen een kleine 600.000 euro. Het aantal werd weer normaal toen verkeer werd geblokkeerd uit landen waar veel van die transacties vandaan kwamen."
+  },
+  {
+    "q": "De Belgische verzekeraar AG Insurance meldde een cyberincident waarbij mogelijk kopieën van klantgegevens zijn gelekt. Welke systemen zijn volgens AG getroffen?",
+    "options": [
+      "De telefooncentrale",
+      "De app voor klanten",
+      "Ondersteunende cloudsystemen",
+      "Computers van makelaars"
+    ],
+    "correct": 2,
+    "explanation": "AG onderzoekt nog om hoeveel klanten het gaat. De mogelijk gelekte gegevens zijn vooral namen, postadressen en mailadressen. Bij een beperkt aantal mensen kan het ook gaan om een rekeningnummer of rijksregisternummer. AG vraagt klanten om extra te letten op phishing."
+  },
+  {
+    "q": "Het kritieke lek NemesIIS treft webservers met Microsoft IIS en ASP.NET Framework. Wat heeft een aanvaller volgens ontdekker Searchlight Cyber nodig om het te misbruiken?",
+    "options": [
+      "Een gestolen wachtwoord",
+      "Toegang tot het gebouw",
+      "Eén HTTP verzoek",
+      "Een klik van een gebruiker"
+    ],
+    "correct": 2,
+    "explanation": "Een wachtwoord of hulp van een gebruiker is niet nodig. Microsoft bracht op 8 december een update uit voor het lek, CVE-2026-142748. Het NCSC adviseert om die direct te installeren, maar dat alleen is niet voldoende. Wie nog niet heeft bijgewerkt, moet ervan uitgaan dat aanvallers mogelijk al binnen zijn en onderzoeken of er misbruik heeft plaatsgevonden."
+  },
+  {
+    "q": "Microsoft waarschuwde op 6 december voor misbruik van een lek in Exchange Server. Waarin moet de ontvanger de kwaadaardige mail openen voor een geslaagde aanval?",
+    "options": [
+      "De app Outlook op iPhone",
+      "Outlook Web Access",
+      "Outlook voor Mac",
+      "De app Mail op Android"
+    ],
+    "correct": 1,
+    "explanation": "Opent de ontvanger de mail in Outlook Web Access, de webmail van Exchange, en is aan bepaalde voorwaarden voldaan, dan kan er code van de aanvaller draaien in de browser. Exchange Online is niet geraakt. Het NCSC roept organisaties op om de noodmaatregel van Microsoft zo snel mogelijk te installeren."
+  },
+  {
+    "q": "Welk programma om computers op afstand over te nemen kreeg op 7 december een dringende update voor een lek met de hoogst mogelijke score, een 10?",
+    "options": [
+      "TeamViewer",
+      "AnyDesk",
+      "RustDesk",
+      "Splashtop"
+    ],
+    "correct": 0,
+    "explanation": "Met het lek, CVE-2026-125690, kan een aanvaller via het netwerk code uitvoeren op een apparaat. Er zijn volgens TeamViewer geen aanwijzingen dat het is misbruikt. Het bedrijf roept alle gebruikers op om direct bij te werken. De herstelde versie voor Windows, Linux en macOS is 15.84.7, voor oudere versies gelden andere nummers."
+  },
+  {
+    "q": "Wat vond onderzoeker Xusheng Li in openbare firmware van 303 modellen monitoren?",
+    "options": [
+      "Wachtwoorden van de fabrikanten",
+      "Verborgen software voor cryptomining",
+      "Een functie die schermbeelden opslaat",
+      "Geheime sleutels van kopieerbeveiliging"
+    ],
+    "correct": 3,
+    "explanation": "Het gaat om twaalf privésleutels voor HDCP 2.x, de beveiliging van beeld dat via HDMI van bijvoorbeeld een computer naar een monitor gaat. De firmware hoort bij modellen van 31 merken. Het eerste sleutelpaar kwam in oktober aan het licht met hulp van een AI agent."
+  },
+  {
+    "q": "Op het pakketregister hex.pm werd in november ingebroken. Wie of wat bleek er achter de inbraak te zitten?",
+    "options": [
+      "Een ransomwaregroep uit Rusland",
+      "Een AI agent van een onderzoeker",
+      "Een voormalige medewerker",
+      "Een botnet van oude routers"
+    ],
+    "correct": 1,
+    "explanation": "De AI agent moest een lokale kopie van hex.pm testen, maar draaide tegen het echte systeem. De onderzoeker opende daarnaast zelf een verbinding van 76 seconden. Wat daarin is getypt, is niet vastgelegd, dus valt niet uit te sluiten dat enkele losse gegevens zijn gelezen. Het team adviseert gebruikers daarom om hun wachtwoord te wijzigen en tweestapsverificatie opnieuw in te stellen, als ze dat nog niet hebben gedaan."
+  },
+  {
+    "q": "Onderzoekers van Tracebit probeerden aanvallende AI agents af te leiden. Waarmee?",
+    "options": [
+      "Kattenvideo's",
+      "Neptelefoontjes",
+      "Videogames",
+      "Kruiswoordpuzzels"
+    ],
+    "correct": 2,
+    "explanation": "De spellen, gebaseerd op onder meer Tetris en Pong, beloofden een toegangssleutel. Die sleutel was een lokkertje dat bij gebruik een melding gaf aan de verdedigers. Met een onmogelijk level van NetHack duurden de proeven gemiddeld 2,7 keer zo lang als zonder spel. De meeste proeven haalden nog steeds een aanvalsdoel."
+  },
+  {
+    "q": "In een nepmail uit naam van Albert Heijn heb je zogenaamd een gratis kerstpakket gewonnen. Wat moet je van de oplichters doen om je deelname te bevestigen?",
+    "options": [
+      "Een app installeren",
+      "Een QR code scannen",
+      "Je bankpas opsturen",
+      "Een betaalnummer bellen"
+    ],
+    "correct": 3,
+    "explanation": "De mail leidt naar een nepwebsite die eerst om persoonsgegevens vraagt en je daarna een 0906 nummer laat bellen. Al in 2024 meldden mensen dat er kosten in rekening werden gebracht nadat zij dit nummer hadden gebeld. Kijk bij twijfel op de officiële website van de supermarkt of de actie echt is."
+  },
+  {
+    "q": "Socket vond op GitHub ruim 3.500 repositories met valse downloads die de malware Mops Stealer verspreidden. Binnen welke tijd werd het overgrote deel daarvan aangemaakt?",
+    "options": [
+      "22 uur",
+      "4 dagen",
+      "2 weken",
+      "3 maanden"
+    ],
+    "correct": 0,
+    "explanation": "Dat gebeurde volgens Socket op 24 en 25 november. De repositories deden zich voor als downloads van onder meer games, cheats en gekraakte software. Mops Stealer steelt inloggegevens uit onder meer browsers, cryptowallets en chatprogramma's. GitHub heeft de accounts van de campagne verwijderd."
+  },
+  {
+    "q": "De aan China gelinkte groep Vapor Panda zet AI agents in via het aanvalsraamwerk ARTEX. Hoeveel organisaties waren volgens CrowdStrike ongeveer doelwit?",
+    "options": [
+      "290",
+      "40",
+      "90",
+      "900"
+    ],
+    "correct": 0,
+    "explanation": "De doelwitten zitten in bijna 60 landen en gebieden. Onder meer mijnbouwbedrijven in België staan op de lijst. Bij een deel van de doelwitten is ook ingebroken, maar CrowdStrike noemt daarvan geen nieuw totaal. Volgens het bedrijf stuurde waarschijnlijk één operator de campagne aan met ongeveer 200 korte opdrachten."
+  },
+  {
+    "q": "De Chinese groep StormBamboo gebruikte een natuurramp in Nepal en Tibet als lokmiddel in phishingmails. Welke ramp was dat?",
+    "options": [
+      "Een aardbeving",
+      "Bosbranden",
+      "Een orkaan",
+      "Overstromingen"
+    ],
+    "correct": 3,
+    "explanation": "In de mails stond het dringende verzoek om te helpen bij het verifiëren van slachtoffers en vermiste personen. De groep verstuurde ze vanaf een overgenomen mailaccount van de provinciale overheid van Bagmati in Nepal, naar meer dan 200 doelwitten, vooral Tibetaanse en Nepalese organisaties."
+  },
+  {
+    "q": "De vermoedelijk Chinese spionagegroep PLUME CASTLE gebruikt de bootkit FLASHHILL. Op welke apparaten zag Google die?",
+    "options": [
+      "Cisco Meraki",
+      "Juniper SRX",
+      "Citrix NetScaler",
+      "Ubiquiti UniFi"
+    ],
+    "correct": 2,
+    "explanation": "FLASHHILL blijft volgens Google aanwezig na herstarts, updates en het terugzetten van de configuratie. Bij een vermoeden van een inbraak verwijst Google naar het advies van NetScaler, eerst bewijs veiligstellen, het apparaat isoleren en het daarna opnieuw opbouwen in plaats van het op te schonen."
+  },
+  {
+    "q": "De FIOD doorzocht de woning van een man uit Amsterdam die wordt verdacht van witwassen met cryptovaluta. Op hoeveel bitcoins is beslag gelegd?",
+    "options": [
+      "5",
+      "150",
+      "50",
+      "1.500"
+    ],
+    "correct": 1,
+    "explanation": "De man van 53 is op 8 december aangehouden. De FIOD onderzoekt hoe hij aan de bitcoins is gekomen en of hij de criminele herkomst van cryptovaluta heeft proberen te verhullen. Ook op gegevensdragers is beslag gelegd."
+  },
+  {
+    "q": "Het OM eist celstraffen tot negen jaar tegen vijf verdachten van diefstal van cryptovaluta. Volgens het OM deden zij zich aan de telefoon onder meer voor als medewerkers van een cryptoplatform. Welk bedrijf noemt het OM daarbij?",
+    "options": [
+      "Coinbase",
+      "Kraken",
+      "Bybit",
+      "Bitvavo"
+    ],
+    "correct": 3,
+    "explanation": "Volgens het OM wilden de verdachten slachtoffers zo inloggegevens laten afgeven en hun tweestapsverificatie laten wijzigen. Volgens het OM is er voor ruim vijf miljoen aan schade aangericht. Het gaat om een eis, er is nog geen uitspraak."
+  },
+  {
+    "q": "De Duitse autoriteiten meldden op 8 december dat de infrastructuur van een ransomwaregroep uit de lucht is gehaald. Volgens hen was dezelfde groep eerder actief als Royal en BlackSuit. Onder welke naam was zij nu actief?",
+    "options": [
+      "Black Basta",
+      "Chaos",
+      "Akira",
+      "Medusa"
+    ],
+    "correct": 1,
+    "explanation": "Bezoekers van de leksites zien nu een melding van de politie. Er worden wereldwijd meer dan 670 slachtoffers aan de groep toegeschreven. De Oekraïense cyberpolitie deed 70 huiszoekingen en hield vier verdachten aan."
+  },
+  {
+    "q": "Welke dienst van Cloudflare stopt op 2 januari 2027 voor gebruikers in België?",
+    "options": [
+      "DNS resolver 1.1.1.1",
+      "De VPN app WARP",
+      "Het platform Zero Trust",
+      "De controle Turnstile"
+    ],
+    "correct": 0,
+    "explanation": "De aanleiding is een bevel van de Franstalige ondernemingsrechtbank van Brussel om websites te blokkeren die vermoedelijk inbreuk maken op rechten. Cloudflare is in beroep gegaan. Wie in België alleen op 1.1.1.1 vertrouwt, kan websites en apps dan niet meer bereiken. Cloudflare raadt gebruikers van 1.1.1.1 in België aan om nu al een andere resolver in te stellen. WARP en Zero Trust blijven werken."
+  },
+  {
+    "q": "WhatsApp begint met Scam Alert, een optionele functie die waarschuwt voor mogelijke oplichting. Om berichten van wie gaat het?",
+    "options": [
+      "Je eigen contacten",
+      "Beheerders van groepen",
+      "Onbekende afzenders",
+      "Bedrijven die je volgt"
+    ],
+    "correct": 2,
+    "explanation": "Bij een waarschuwing pauzeert Scam Alert het gesprek en toont extra informatie, zoals van waar de afzender berichten stuurt. Je kiest daarna zelf of je de afzender blokkeert en meldt of het gesprek voortzet. Meta begint met landen waar veel Engels wordt gesproken. Of en wanneer de functie naar Nederland en België komt, is niet bekend."
+  }
+];questions.forEach(question=>{Object.freeze(question.options);Object.freeze(question)});Object.freeze(questions);
+let score=0,answered=0;const letters=['A','B','C','D'];
+function render(){const root=document.getElementById('quiz');root.innerHTML='';score=0;answered=0;update();questions.forEach((q,i)=>{const card=document.createElement('article');card.className='card';card.id='q'+i;card.innerHTML='<div class="number">Vraag '+(i+1)+' van '+questions.length+'</div><div class="question">'+q.q+'</div><div class="options">'+q.options.map((o,j)=>'<button class="option" id="q'+i+'o'+j+'" onclick="answer('+i+','+j+')"><span class="letter">'+letters[j]+'</span><span>'+o+'</span></button>').join('')+'</div><div class="feedback" aria-live="polite" id="fb'+i+'"></div>';root.appendChild(card)})}
+function answer(i,j){const q=questions[i],card=document.getElementById('q'+i);if(card.dataset.done)return;card.dataset.done='1';answered++;const ok=j===q.correct;if(ok)score++;q.options.forEach((_,k)=>{const el=document.getElementById('q'+i+'o'+k);el.classList.add('disabled');el.disabled=true;if(k===q.correct)el.classList.add('correct');if(k===j&&!ok)el.classList.add('wrong')});card.classList.add(ok?'good':'bad');const fb=document.getElementById('fb'+i);fb.className='feedback show '+(ok?'good':'bad');fb.textContent=(ok?'✓ Goed! ':'✗ Fout. ')+q.explanation;update();if(answered===questions.length)setTimeout(showResults,500)}
+function update(){document.getElementById('score').textContent=score;document.getElementById('answered').textContent=answered;document.querySelector('[role=progressbar]').setAttribute('aria-valuenow',answered);document.getElementById('progress').style.width=(answered/questions.length*100)+'%'}
+function showResults(){const r=document.getElementById('results');r.classList.add('show');document.getElementById('final').textContent=score+' / '+questions.length;document.getElementById('message').textContent=score===20?'Perfect, alle vragen goed!':score>=16?'Uitstekend, je bent goed op de hoogte.':score>=12?'Goed gedaan, veel onderwerpen zijn bekend.':'Lees de weekoverzichten nog eens terug en probeer opnieuw.';r.scrollIntoView({behavior:'smooth'})}
+function restartQuiz(){document.getElementById('results').classList.remove('show');render();scrollTo({top:0,behavior:'smooth'})}render();
+</script></body></html>
